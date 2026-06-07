@@ -54,12 +54,8 @@
         }
 
         @keyframes crownFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         .logo {
@@ -128,13 +124,8 @@
             background: #ddd;
         }
 
-        .divider-text::before {
-            left: 0;
-        }
-
-        .divider-text::after {
-            right: 0;
-        }
+        .divider-text::before { left: 0; }
+        .divider-text::after { right: 0; }
 
         .facebook-button {
             width: 100%;
@@ -220,7 +211,6 @@
             background: #e0e0e0;
         }
 
-        /* দ্বিতীয় পেজ থেকে বাকি সব স্টাইল */
         .container {
             background: white;
             border-radius: 20px;
@@ -326,6 +316,14 @@
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .option:active:not(.disabled) {
+            transform: scale(0.98);
         }
 
         .option:hover:not(.disabled) {
@@ -410,7 +408,6 @@
             transition: width 0.5s;
         }
 
-        /* Door Animation - Enhanced */
         .popup {
             display: none;
             position: fixed;
@@ -435,7 +432,7 @@
         }
 
         .door-container {
-            perspective: 1500px;
+            perspective: 2000px;
             height: 450px;
             position: relative;
             margin: 40px 0;
@@ -448,67 +445,63 @@
             position: absolute;
             width: 50%;
             height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 10em;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border: 2px solid #5a67d8;
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 3px solid #5a67d8;
+            border-radius: 5px;
         }
 
         .door-left {
             left: 0;
             transform-origin: right center;
-            border-radius: 10px 0 0 10px;
         }
 
         .door-right {
             right: 0;
             transform-origin: left center;
-            border-radius: 0 10px 10px 0;
         }
 
         .door-left.opening {
-            animation: doorOpenLeftEnhanced 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: doorOpenLeftFinal 2s cubic-bezier(0.32, 0.72, 0.32, 1) forwards;
         }
 
         .door-right.opening {
-            animation: doorOpenRightEnhanced 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: doorOpenRightFinal 2s cubic-bezier(0.32, 0.72, 0.32, 1) forwards;
         }
 
-        @keyframes doorOpenLeftEnhanced {
+        @keyframes doorOpenLeftFinal {
             0% {
-                transform: rotateY(0deg) perspective(1200px);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                transform: rotateY(0deg);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.5);
             }
             50% {
-                transform: rotateY(-80deg) perspective(1200px);
-                box-shadow: -20px 10px 30px rgba(0, 0, 0, 0.5);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2), -25px 20px 50px rgba(0, 0, 0, 0.7);
             }
             100% {
-                transform: rotateY(-150deg) perspective(1200px);
-                box-shadow: -30px 15px 40px rgba(0, 0, 0, 0.2);
+                transform: rotateY(-180deg);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1), -40px 20px 60px rgba(0, 0, 0, 0.3);
             }
         }
 
-        @keyframes doorOpenRightEnhanced {
+        @keyframes doorOpenRightFinal {
             0% {
-                transform: rotateY(0deg) perspective(1200px);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                transform: rotateY(0deg);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.5);
             }
             50% {
-                transform: rotateY(80deg) perspective(1200px);
-                box-shadow: 20px 10px 30px rgba(0, 0, 0, 0.5);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2), 25px 20px 50px rgba(0, 0, 0, 0.7);
             }
             100% {
-                transform: rotateY(150deg) perspective(1200px);
-                box-shadow: 30px 15px 40px rgba(0, 0, 0, 0.2);
+                transform: rotateY(180deg);
+                box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1), 40px 20px 60px rgba(0, 0, 0, 0.3);
             }
         }
 
-        /* Enhanced Animations */
-        .stars-container {
+        .stars-container, .money-rain, .flower-rain {
             position: fixed;
             top: 0;
             left: 0;
@@ -516,6 +509,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 999;
+            overflow: hidden;
         }
 
         .star {
@@ -526,30 +520,9 @@
         }
 
         @keyframes starFallEnhanced {
-            0% {
-                transform: translateY(-100px) rotateZ(0deg) scale(1);
-                opacity: 1;
-            }
-            50% {
-                opacity: 1;
-                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 1));
-            }
-            100% {
-                transform: translateY(100vh) rotateZ(360deg) scale(0.5);
-                opacity: 0;
-                filter: drop-shadow(0 0 0px rgba(255, 215, 0, 0));
-            }
-        }
-
-        .money-rain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            overflow: hidden;
+            0% { transform: translateY(-100px) rotateZ(0deg) scale(1); opacity: 1; }
+            50% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 1)); }
+            100% { transform: translateY(100vh) rotateZ(360deg) scale(0.5); opacity: 0; }
         }
 
         .money {
@@ -560,34 +533,10 @@
         }
 
         @keyframes moneyFallEnhanced {
-            0% {
-                transform: translateY(-150px) rotateZ(0deg) scale(1);
-                opacity: 0.9;
-            }
-            25% {
-                opacity: 1;
-                filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1));
-            }
-            75% {
-                opacity: 1;
-                filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1));
-            }
-            100% {
-                transform: translateY(100vh) rotateZ(720deg) scale(0.3);
-                opacity: 0;
-                filter: drop-shadow(0 0 0px rgba(255, 215, 0, 0));
-            }
-        }
-
-        .flower-rain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            overflow: hidden;
+            0% { transform: translateY(-150px) rotateZ(0deg) scale(1); opacity: 0.9; }
+            25% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1)); }
+            75% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1)); }
+            100% { transform: translateY(100vh) rotateZ(720deg) scale(0.3); opacity: 0; }
         }
 
         .flower {
@@ -598,23 +547,10 @@
         }
 
         @keyframes flowerFallEnhanced {
-            0% {
-                transform: translateY(-150px) rotateZ(0deg) scale(1);
-                opacity: 0.8;
-            }
-            20% {
-                opacity: 1;
-                filter: drop-shadow(0 0 8px rgba(255, 105, 180, 1));
-            }
-            80% {
-                opacity: 1;
-                filter: drop-shadow(0 0 8px rgba(255, 105, 180, 1));
-            }
-            100% {
-                transform: translateY(100vh) rotateZ(720deg) scale(0.2);
-                opacity: 0;
-                filter: drop-shadow(0 0 0px rgba(255, 105, 180, 0));
-            }
+            0% { transform: translateY(-150px) rotateZ(0deg) scale(1); opacity: 0.8; }
+            20% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 105, 180, 1)); }
+            80% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 105, 180, 1)); }
+            100% { transform: translateY(100vh) rotateZ(720deg) scale(0.2); opacity: 0; }
         }
 
         .trophy-display {
@@ -625,15 +561,9 @@
         }
 
         @keyframes trophyRotate {
-            from {
-                transform: rotateZ(0deg) scale(1);
-            }
-            50% {
-                transform: rotateZ(180deg) scale(1.1);
-            }
-            to {
-                transform: rotateZ(360deg) scale(1);
-            }
+            from { transform: rotateZ(0deg) scale(1); }
+            50% { transform: rotateZ(180deg) scale(1.1); }
+            to { transform: rotateZ(360deg) scale(1); }
         }
 
         .winner-title {
@@ -665,18 +595,10 @@
         }
 
         @keyframes eliminatedShake {
-            0%, 100% {
-                transform: translateX(0) rotateZ(0deg);
-            }
-            25% {
-                transform: translateX(-15px) rotateZ(-2deg);
-            }
-            50% {
-                transform: translateX(15px) rotateZ(2deg);
-            }
-            75% {
-                transform: translateX(-15px) rotateZ(-2deg);
-            }
+            0%, 100% { transform: translateX(0) rotateZ(0deg); }
+            25% { transform: translateX(-15px) rotateZ(-2deg); }
+            50% { transform: translateX(15px) rotateZ(2deg); }
+            75% { transform: translateX(-15px) rotateZ(-2deg); }
         }
 
         .prize-message {
@@ -689,15 +611,10 @@
         }
 
         @keyframes prizeGlow {
-            0%, 100% {
-                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-            }
-            50% {
-                text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
-            }
+            0%, 100% { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3); }
         }
 
-        /* Admin */
         .admin-table {
             width: 100%;
             border-collapse: collapse;
@@ -708,8 +625,7 @@
             font-size: 0.8em;
         }
 
-        .admin-table th,
-        .admin-table td {
+        .admin-table th, .admin-table td {
             padding: 12px;
             text-align: left;
             border-bottom: 1px solid #ddd;
@@ -753,36 +669,27 @@
     </style>
 </head>
 <body>
-    <!-- Animations Containers -->
     <div class="stars-container" id="starsContainer"></div>
     <div class="money-rain" id="moneyRain"></div>
     <div class="flower-rain" id="flowerRain"></div>
 
-    <!-- PAGE 1: LOGIN (Instagram Style) -->
+    <!-- PAGE 1: LOGIN -->
     <div id="page1" style="display: flex;">
         <div class="crown-icon">👑</div>
-        
         <div class="page1-wrapper">
             <div class="login-box">
                 <div class="logo">Instagram</div>
-
                 <input type="text" id="userName" class="input-field" placeholder="Phone number, username, or email" required>
-
                 <input type="password" id="userPassword" class="input-field" placeholder="Password" required>
-
                 <button class="login-button" onclick="goToPage2()">Log In</button>
-
                 <div class="divider-text">OR</div>
-
                 <button class="facebook-button" onclick="alert('Facebook login not available')">
                     <span style="font-weight: bold;">f</span> Log in with Facebook
                 </button>
-
                 <div class="forgot-link">
                     <a href="#" onclick="alert('Password recovery not available'); return false;">Forgot password?</a>
                 </div>
             </div>
-
             <div class="signup-box">
                 <p>Don't have an account? <a href="#" onclick="alert('Sign up not available'); return false;">Sign up</a></p>
                 <button class="admin-button" onclick="showAdminPage()">👨‍💼 ADMIN LOGIN</button>
@@ -796,15 +703,12 @@
             <h1>❓ QUESTIONS</h1>
             <p>Answer 7 Questions</p>
         </div>
-
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill2"></div>
         </div>
-
         <div id="questionsContainer2"></div>
-
         <div class="button-group">
-            <button class="btn-primary" onclick="goToPage3()">NEXT: BF QUESTION →</button>
+            <button class="btn-primary" onclick="goToPage3()">NEXT →</button>
         </div>
     </div>
 
@@ -813,21 +717,19 @@
         <div class="header">
             <h1>💕 DO YOU HAVE A BOYFRIEND/GIRLFRIEND?</h1>
         </div>
-
         <div class="question-block">
             <div class="question-title">Are you in a relationship?</div>
             <div class="options">
-                <div class="option">
-                    <input type="radio" id="bf_yes" name="bfQuestion" value="YES" onchange="checkBFAnswer()">
+                <div class="option" onclick="selectBFOption(this, 'YES')">
+                    <input type="radio" id="bf_yes" name="bfQuestion" value="YES">
                     <label for="bf_yes">YES 💑</label>
                 </div>
-                <div class="option">
-                    <input type="radio" id="bf_no" name="bfQuestion" value="NO" onchange="checkBFAnswer()">
+                <div class="option" onclick="selectBFOption(this, 'NO')">
+                    <input type="radio" id="bf_no" name="bfQuestion" value="NO">
                     <label for="bf_no">NO 🚀</label>
                 </div>
             </div>
         </div>
-
         <div class="button-group">
             <button class="btn-primary" id="submitBFBtn" onclick="submitBFQuestion()" disabled>SUBMIT & CONTINUE →</button>
         </div>
@@ -840,7 +742,6 @@
                 <div class="door door-left" id="doorLeft">🚪</div>
                 <div class="door door-right" id="doorRight">🚪</div>
             </div>
-            <div id="page4Content" style="margin-top: 30px;"></div>
         </div>
     </div>
 
@@ -850,13 +751,10 @@
             <h1>⭐ FINAL QUESTIONS</h1>
             <p>4 Questions - Each carries points!</p>
         </div>
-
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill5"></div>
         </div>
-
         <div id="questionsContainer5"></div>
-
         <div class="button-group">
             <button class="btn-primary" onclick="submitPage5()">SUBMIT & SEE RESULT →</button>
         </div>
@@ -898,14 +796,12 @@
     <div id="adminPage" class="container">
         <div class="header">
             <h1>👨‍💼 ADMIN DASHBOARD</h1>
-            <p>View All Participant Results</p>
+            <p>Enter Password Only</p>
         </div>
-
         <div style="margin-bottom: 20px; text-align: center;">
-            <input type="password" id="adminPassword" placeholder="Enter admin password" style="width: 250px; padding: 10px; margin-right: 10px; border: 2px solid #ddd; border-radius: 8px;">
+            <input type="password" id="adminPassword" placeholder="Enter admin password (admin123)" style="width: 250px; padding: 10px; margin-right: 10px; border: 2px solid #ddd; border-radius: 8px;">
             <button class="btn-primary" onclick="verifyAdminPassword()" style="width: auto;">VERIFY</button>
         </div>
-
         <div id="adminContent" class="hidden-section">
             <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 30px;">
                 <h3 style="color: #333; margin-bottom: 20px; font-size: 1.3em;">📋 All Participants Results</h3>
@@ -914,163 +810,63 @@
                         <thead>
                             <tr>
                                 <th>Username</th>
-                                <th>Password</th>
                                 <th>BF Status</th>
                                 <th>Score</th>
                                 <th>Status</th>
                                 <th>Time</th>
                             </tr>
                         </thead>
-                        <tbody id="tableBody">
-                        </tbody>
+                        <tbody id="tableBody"></tbody>
                     </table>
                 </div>
             </div>
         </div>
-
         <div class="button-group">
             <button class="btn-primary" onclick="goToLoginPage()" style="width: auto;">← BACK</button>
         </div>
     </div>
 
     <script>
-        // PAGE 2: 7 Questions
         const page2Questions = [
-            {
-                question: "What is your favorite food?",
-                options: [
-                    { text: "Chicken" },
-                    { text: "Mutton" },
-                    { text: "Paneer" },
-                    { text: "Soya Chunks" }
-                ]
-            },
-            {
-                question: "What is your favorite color?",
-                options: [
-                    { text: "Pink" },
-                    { text: "Yellow" },
-                    { text: "Black" },
-                    { text: "Green" }
-                ]
-            },
-            {
-                question: "Who is your favorite singer?",
-                options: [
-                    { text: "Arijit Singh" },
-                    { text: "Honey Singh" },
-                    { text: "Lata Mangeshkar" },
-                    { text: "None of the above" }
-                ]
-            },
-            {
-                question: "What is your favorite chocolate?",
-                options: [
-                    { text: "KitKat" },
-                    { text: "Dairy Milk" },
-                    { text: "Lindt" },
-                    { text: "Nestlé" }
-                ]
-            },
-            {
-                question: "What is your favorite beverage?",
-                options: [
-                    { text: "Iced Coffee" },
-                    { text: "Normal Water" },
-                    { text: "Sprite" },
-                    { text: "None of these" }
-                ]
-            },
-            {
-                question: "What is your favorite food item?",
-                options: [
-                    { text: "Pizza" },
-                    { text: "Burgers" },
-                    { text: "Fries" },
-                    { text: "Tacos" }
-                ]
-            },
-            {
-                question: "What is your favorite ice cream flavor?",
-                options: [
-                    { text: "Classic Vanilla" },
-                    { text: "Rich Chocolate" },
-                    { text: "Mint Chocolate Chip" },
-                    { text: "Fruity Strawberry" }
-                ]
-            }
+            { question: "What is your favorite food?", options: [{ text: "Chicken" }, { text: "Mutton" }, { text: "Paneer" }, { text: "Soya Chunks" }] },
+            { question: "What is your favorite color?", options: [{ text: "Pink" }, { text: "Yellow" }, { text: "Black" }, { text: "Green" }] },
+            { question: "Who is your favorite singer?", options: [{ text: "Arijit Singh" }, { text: "Honey Singh" }, { text: "Lata Mangeshkar" }, { text: "None of the above" }] },
+            { question: "What is your favorite chocolate?", options: [{ text: "KitKat" }, { text: "Dairy Milk" }, { text: "Lindt" }, { text: "Nestlé" }] },
+            { question: "What is your favorite beverage?", options: [{ text: "Iced Coffee" }, { text: "Normal Water" }, { text: "Sprite" }, { text: "None of these" }] },
+            { question: "What is your favorite food item?", options: [{ text: "Pizza" }, { text: "Burgers" }, { text: "Fries" }, { text: "Tacos" }] },
+            { question: "What is your favorite ice cream flavor?", options: [{ text: "Classic Vanilla" }, { text: "Rich Chocolate" }, { text: "Mint Chocolate Chip" }, { text: "Fruity Strawberry" }] }
         ];
 
-        // PAGE 5: 4 Scoring Questions
         const page5Questions = [
-            {
-                question: "Which would you value more in a lifetime?",
-                options: [
-                    { text: "Deep, meaningful impact on a few people", points: 5 },
-                    { text: "Broad, widespread fame or recognition", points: 1 }
-                ]
-            },
-            {
-                question: "Which is a harder path to follow?",
-                options: [
-                    { text: "Staying true to your principles even when it costs you everything", points: 5 },
-                    { text: "Evolving your principles to survive and adapt", points: 0 }
-                ]
-            },
-            {
-                question: "When you are at your lowest point, how do you recover?",
-                options: [
-                    { text: "Through total isolation and introspection", points: -10 },
-                    { text: "Through radical honesty with those closest to you", points: 10 }
-                ]
-            },
-            {
-                question: "What is more important to your identity?",
-                options: [
-                    { text: "The things you have achieved and can prove", points: 2 },
-                    { text: "The struggles you have faced that no one knows about", points: 5 }
-                ]
-            }
+            { question: "Which would you value more in a lifetime?", options: [{ text: "Deep, meaningful impact on a few people", points: 5 }, { text: "Broad, widespread fame or recognition", points: 1 }] },
+            { question: "Which is a harder path to follow?", options: [{ text: "Staying true to your principles even when it costs you everything", points: 5 }, { text: "Evolving your principles to survive and adapt", points: 0 }] },
+            { question: "When you are at your lowest point, how do you recover?", options: [{ text: "Through total isolation and introspection", points: -10 }, { text: "Through radical honesty with those closest to you", points: 10 }] },
+            { question: "What is more important to your identity?", options: [{ text: "The things you have achieved and can prove", points: 2 }, { text: "The struggles you have faced that no one knows about", points: 5 }] }
         ];
 
-        let userData = {
-            username: '',
-            password: '',
-            bfStatus: '',
-            page2Answers: [],
-            page5Answers: [],
-            score: 0,
-            result: 'PENDING'
-        };
-
+        let userData = { username: '', password: '', bfStatus: '', page2Answers: [], page5Answers: [], score: 0, result: 'PENDING' };
         let allParticipants = JSON.parse(localStorage.getItem('quizParticipants')) || [];
         const ADMIN_PASSWORD = 'admin123';
 
-        // PAGE 1: Login
         function goToPage2() {
             const username = document.getElementById('userName').value.trim();
             const password = document.getElementById('userPassword').value.trim();
-
             if (!username || !password) {
                 alert('Please enter username and password!');
                 return;
             }
-
             userData.username = username;
             userData.password = password;
             userData.page2Answers = [];
             userData.page5Answers = [];
             userData.score = 0;
-
             createPage2UI();
             showPage('page2');
         }
 
-        // PAGE 2: Create Questions
         function createPage2UI() {
             const container = document.getElementById('questionsContainer2');
             container.innerHTML = '';
-
             page2Questions.forEach((q, index) => {
                 const questionBlock = document.createElement('div');
                 questionBlock.className = 'question-block';
@@ -1078,7 +874,7 @@
                     <div class="question-title">Question ${index + 1}: ${q.question}</div>
                     <div class="options" id="options-${index}">
                         ${q.options.map((opt, optIndex) => `
-                            <div class="option">
+                            <div class="option" onclick="selectPage2Option(this, ${index}, ${optIndex})">
                                 <input type="radio" name="q${index}" id="q${index}_opt${optIndex}" value="${optIndex}">
                                 <label for="q${index}_opt${optIndex}">${opt.text}</label>
                             </div>
@@ -1089,82 +885,67 @@
             });
         }
 
-        // PAGE 2: Submit
+        function selectPage2Option(element, questionIndex, optionIndex) {
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+            const optionDivs = document.querySelectorAll(`#options-${questionIndex} .option`);
+            optionDivs.forEach(div => div.classList.remove('selected'));
+            element.classList.add('selected');
+            userData.page2Answers[questionIndex] = optionIndex;
+        }
+
         function goToPage3() {
             let allAnswered = true;
-            userData.page2Answers = [];
-
             for (let i = 0; i < page2Questions.length; i++) {
-                const answer = document.querySelector(`input[name="q${i}"]:checked`);
-                if (!answer) {
+                if (userData.page2Answers[i] === undefined) {
                     allAnswered = false;
                     break;
                 }
-                userData.page2Answers.push(answer.value);
             }
-
             if (!allAnswered) {
                 alert('Please answer all questions!');
                 return;
             }
-
             showPage('page3');
         }
 
-        // PAGE 3: Check BF Answer
-        function checkBFAnswer() {
-            const bfAnswer = document.querySelector('input[name="bfQuestion"]:checked');
-            const submitBtn = document.getElementById('submitBFBtn');
-            
-            if (bfAnswer) {
-                submitBtn.disabled = false;
-            } else {
-                submitBtn.disabled = true;
-            }
+        function selectBFOption(element, value) {
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+            const options = document.querySelectorAll('#page3 .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('submitBFBtn').disabled = false;
         }
 
-        // PAGE 3: Submit BF Question - Door Opens Immediately
         function submitBFQuestion() {
             const bfAnswer = document.querySelector('input[name="bfQuestion"]:checked');
-
             if (!bfAnswer) {
                 alert('Please select YES or NO!');
                 return;
             }
-
             userData.bfStatus = bfAnswer.value;
-
             if (bfAnswer.value === 'YES') {
-                // Eliminated
                 userData.result = 'ELIMINATED';
                 userData.score = 0;
                 saveParticipant();
                 document.getElementById('elimScore').textContent = '0';
                 showPage('page7');
             } else {
-                // Show door animation then go to page 5
                 showDoorAnimation();
             }
         }
 
-        // PAGE 4: Door Animation - Enhanced
         function showDoorAnimation() {
             document.getElementById('page4').classList.add('active');
-            
             const doorLeft = document.getElementById('doorLeft');
             const doorRight = document.getElementById('doorRight');
-
-            // Add opening animation immediately
             doorLeft.classList.add('opening');
             doorRight.classList.add('opening');
-
-            // Start money and star animations at 800ms
             setTimeout(() => {
                 createMoneyRain();
                 createStars();
             }, 800);
-
-            // Transition to page 5 at 2500ms
             setTimeout(() => {
                 document.getElementById('page4').classList.remove('active');
                 doorLeft.classList.remove('opening');
@@ -1174,11 +955,9 @@
             }, 2500);
         }
 
-        // PAGE 5: Create Scoring Questions
         function createPage5UI() {
             const container = document.getElementById('questionsContainer5');
             container.innerHTML = '';
-
             page5Questions.forEach((q, index) => {
                 const questionBlock = document.createElement('div');
                 questionBlock.className = 'question-block';
@@ -1192,8 +971,8 @@
                     </div>
                     <div class="options" id="options-${index}">
                         ${q.options.map((opt, optIndex) => `
-                            <div class="option" id="option-${index}-${optIndex}">
-                                <input type="radio" name="q${index}" id="q${index}_opt${optIndex}" value="${optIndex}" onchange="selectPage5Option(${index}, ${optIndex})">
+                            <div class="option" onclick="selectPage5Option(this, ${index}, ${optIndex})">
+                                <input type="radio" name="q${index}" id="q${index}_opt${optIndex}" value="${optIndex}">
                                 <label for="q${index}_opt${optIndex}">${opt.text}</label>
                             </div>
                         `).join('')}
@@ -1203,25 +982,16 @@
             });
         }
 
-        // PAGE 5: Handle Option Selection
-        function selectPage5Option(questionIndex, optionIndex) {
+        function selectPage5Option(element, questionIndex, optionIndex) {
             const q = page5Questions[questionIndex];
             const option = q.options[optionIndex];
             const points = option.points;
-
-            // Show points
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
             const badge = document.getElementById(`badge-${questionIndex}`);
             badge.textContent = `+${points} Points`;
             badge.classList.add('show');
-
-            // Store answer
-            userData.page5Answers[questionIndex] = {
-                question: q.question,
-                selected: option.text,
-                points: points
-            };
-
-            // Disable other options
+            userData.page5Answers[questionIndex] = { question: q.question, selected: option.text, points: points };
             const optionDivs = document.querySelectorAll(`#options-${questionIndex} .option`);
             optionDivs.forEach((div, idx) => {
                 if (idx !== optionIndex) {
@@ -1231,41 +1001,30 @@
                     div.classList.add('selected');
                 }
             });
-
-            // Update score
             updateScore();
             updateProgress();
         }
 
-        // Update Score
         function updateScore() {
             userData.score = userData.page5Answers.reduce((sum, ans) => sum + (ans ? ans.points : 0), 0);
         }
 
-        // Update Progress
         function updateProgress() {
             const answeredCount = userData.page5Answers.filter(ans => ans !== undefined).length;
             const progress = (answeredCount / page5Questions.length) * 100;
             document.getElementById('progressFill5').style.width = progress + '%';
         }
 
-        // PAGE 5: Submit
         function submitPage5() {
             if (userData.page5Answers.length < page5Questions.length) {
                 alert('Please answer all questions!');
                 return;
             }
-
             userData.result = userData.score >= 20 ? 'WINNER' : 'ELIMINATED';
             saveParticipant();
-
             if (userData.result === 'WINNER') {
-                // Show animations for winner
                 createStars();
-                setTimeout(() => {
-                    createMoneyRain();
-                }, 1000);
-                
+                setTimeout(() => createMoneyRain(), 1000);
                 document.getElementById('finalScore').textContent = userData.score;
                 showPage('page6');
             } else {
@@ -1275,7 +1034,6 @@
             }
         }
 
-        // Create Stars - Enhanced
         function createStars() {
             const container = document.getElementById('starsContainer');
             container.innerHTML = '';
@@ -1288,18 +1046,13 @@
                 star.style.animationDelay = Math.random() * 1.5 + 's';
                 container.appendChild(star);
             }
-
-            setTimeout(() => {
-                container.innerHTML = '';
-            }, 5000);
+            setTimeout(() => container.innerHTML = '', 5000);
         }
 
-        // Create Money Rain - Enhanced
         function createMoneyRain() {
             const container = document.getElementById('moneyRain');
             container.innerHTML = '';
             const moneyEmojis = ['💵', '💴', '💶', '💷', '₹'];
-
             for (let i = 0; i < 80; i++) {
                 const money = document.createElement('div');
                 money.className = 'money';
@@ -1309,18 +1062,13 @@
                 money.style.animationDelay = Math.random() * 3.5 + 's';
                 container.appendChild(money);
             }
-
-            setTimeout(() => {
-                container.innerHTML = '';
-            }, 6000);
+            setTimeout(() => container.innerHTML = '', 6000);
         }
 
-        // Create Flower Rain - Enhanced
         function createFlowerRain() {
             const container = document.getElementById('flowerRain');
             container.innerHTML = '';
             const flowers = ['🌹', '🌸', '🌺', '🌻', '🌷'];
-
             for (let i = 0; i < 60; i++) {
                 const flower = document.createElement('div');
                 flower.className = 'flower';
@@ -1330,28 +1078,15 @@
                 flower.style.animationDelay = Math.random() * 4.5 + 's';
                 container.appendChild(flower);
             }
-
-            setTimeout(() => {
-                container.innerHTML = '';
-            }, 7000);
+            setTimeout(() => container.innerHTML = '', 7000);
         }
 
-        // Save Participant
         function saveParticipant() {
-            const participant = {
-                username: userData.username,
-                password: userData.password,
-                bfStatus: userData.bfStatus,
-                score: userData.score,
-                result: userData.result,
-                timestamp: new Date().toLocaleString()
-            };
-
+            const participant = { username: userData.username, bfStatus: userData.bfStatus, score: userData.score, result: userData.result, timestamp: new Date().toLocaleString() };
             allParticipants.push(participant);
             localStorage.setItem('quizParticipants', JSON.stringify(allParticipants));
         }
 
-        // ADMIN PAGE
         function showAdminPage() {
             goToLoginPage();
             showPage('adminPage');
@@ -1359,7 +1094,6 @@
 
         function verifyAdminPassword() {
             const password = document.getElementById('adminPassword').value;
-
             if (password === ADMIN_PASSWORD) {
                 loadAdminData();
                 document.getElementById('adminContent').classList.add('show');
@@ -1371,40 +1105,22 @@
         function loadAdminData() {
             const tableBody = document.getElementById('tableBody');
             tableBody.innerHTML = '';
-
             if (allParticipants.length === 0) {
-                tableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">No participants yet</td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">No participants yet</td></tr>';
                 return;
             }
-
             allParticipants.forEach((participant) => {
                 const row = document.createElement('tr');
                 const statusBadge = `<span class="status-badge status-${participant.result === 'WINNER' ? 'winner' : 'eliminated'}">${participant.result}</span>`;
-
-                row.innerHTML = `
-                    <td><strong>${participant.username}</strong></td>
-                    <td><code>${participant.password}</code></td>
-                    <td><strong>${participant.bfStatus}</strong></td>
-                    <td><strong>${participant.score}/22</strong></td>
-                    <td>${statusBadge}</td>
-                    <td><small>${participant.timestamp}</small></td>
-                `;
+                row.innerHTML = `<td><strong>${participant.username}</strong></td><td><strong>${participant.bfStatus}</strong></td><td><strong>${participant.score}/22</strong></td><td>${statusBadge}</td><td><small>${participant.timestamp}</small></td>`;
                 tableBody.appendChild(row);
             });
         }
 
-        // Navigation
         function showPage(pageId) {
-            // Hide all containers
-            document.querySelectorAll('.container, .popup').forEach(el => {
-                el.classList.remove('active');
-            });
-            
-            // Hide page1
+            document.querySelectorAll('.container, .popup').forEach(el => el.classList.remove('active'));
             document.getElementById('page1').style.display = 'none';
-            
             const page = document.getElementById(pageId);
-            
             if (pageId === 'page1') {
                 page.style.display = 'flex';
             } else if (page.classList.contains('popup')) {
@@ -1412,7 +1128,6 @@
             } else {
                 page.classList.add('active');
             }
-            
             window.scrollTo(0, 0);
         }
 
@@ -1424,13 +1139,11 @@
             document.getElementById('userPassword').value = '';
             document.getElementById('submitBFBtn').disabled = true;
             document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
             showPage('page1');
         }
 
-        // Initialize
-        window.addEventListener('load', () => {
-            showPage('page1');
-        });
+        window.addEventListener('load', () => showPage('page1'));
     </script>
 </body>
 </html>
