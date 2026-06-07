@@ -292,7 +292,8 @@
         .option {
             display: flex;
             align-items: center;
-            padding: 15px;
+            justify-content: center;
+            padding: 15px 20px;
             background: white;
             border: 2px solid #ddd;
             border-radius: 8px;
@@ -302,6 +303,10 @@
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
+            min-height: 50px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .option:active:not(.disabled) {
@@ -330,6 +335,7 @@
             width: 18px;
             height: 18px;
             accent-color: #667eea;
+            flex-shrink: 0;
         }
 
         .option label {
@@ -339,6 +345,8 @@
             font-size: 1em;
             color: #333;
             font-weight: 500;
+            text-align: center;
+            white-space: normal;
         }
 
         .button-group {
@@ -838,7 +846,6 @@
         let userData = { username: '', password: '', bfStatus: '', page2Answers: [], page5Answers: [], score: 0, result: 'PENDING', timestamp: '' };
         let allParticipants = JSON.parse(localStorage.getItem('quizParticipants')) || [];
         
-        // ADMIN CREDENTIALS (ONLY FOR ADMIN LOGIN)
         const ADMIN_CREDENTIALS = {
             username: '123',
             password: 'admin123'
@@ -848,7 +855,6 @@
             const username = document.getElementById('userName').value.trim();
             const password = document.getElementById('userPassword').value.trim();
             
-            // Check if this is admin login
             if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
                 showAdminPage();
                 return;
