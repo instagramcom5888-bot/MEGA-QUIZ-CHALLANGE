@@ -193,24 +193,6 @@
             color: #003d8a;
         }
 
-        .admin-button {
-            width: 100%;
-            padding: 10px;
-            background: #f0f0f0;
-            color: #333;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 0.95em;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: all 0.3s;
-        }
-
-        .admin-button:hover {
-            background: #e0e0e0;
-        }
-
         .container {
             background: white;
             border-radius: 20px;
@@ -666,6 +648,20 @@
         .hidden-section.show {
             display: block;
         }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -692,7 +688,6 @@
             </div>
             <div class="signup-box">
                 <p>Don't have an account? <a href="#" onclick="alert('Sign up not available'); return false;">Sign up</a></p>
-                <button class="admin-button" onclick="showAdminPage()">👨‍💼 ADMIN LOGIN</button>
             </div>
         </div>
     </div>
@@ -796,11 +791,7 @@
     <div id="adminPage" class="container">
         <div class="header">
             <h1>👨‍💼 ADMIN DASHBOARD</h1>
-            <p>Enter Password Only</p>
-        </div>
-        <div style="margin-bottom: 20px; text-align: center;">
-            <input type="password" id="adminPassword" placeholder="Enter admin password (admin123)" style="width: 250px; padding: 10px; margin-right: 10px; border: 2px solid #ddd; border-radius: 8px;">
-            <button class="btn-primary" onclick="verifyAdminPassword()" style="width: auto;">VERIFY</button>
+            <p>📊 View All Participants Results</p>
         </div>
         <div id="adminContent" class="hidden-section">
             <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 30px;">
@@ -838,23 +829,36 @@
         ];
 
         const page5Questions = [
-            { question: "Which would you value more in a lifetime?", options: [{ text: "Deep, meaningful impact on a few people", points: 5 }, { text: "Broad, widespread fame or recognition", points: 1 }] },
-            { question: "Which is a harder path to follow?", options: [{ text: "Staying true to your principles even when it costs you everything", points: 5 }, { text: "Evolving your principles to survive and adapt", points: 0 }] },
-            { question: "When you are at your lowest point, how do you recover?", options: [{ text: "Through total isolation and introspection", points: -10 }, { text: "Through radical honesty with those closest to you", points: 10 }] },
-            { question: "What is more important to your identity?", options: [{ text: "The things you have achieved and can prove", points: 2 }, { text: "The struggles you have faced that no one knows about", points: 5 }] }
+            { question: "Which would you value more in a lifetime?", options: [{ text: "Deep, meaningful impact on a few people", points: 5 }, { text: "Broad, widespread fame or recognition", points: 3 }] },
+            { question: "Which is a harder path to follow?", options: [{ text: "Staying true to your principles even when it costs you everything", points: 5 }, { text: "Evolving your principles as you gain wisdom", points: 2 }] },
+            { question: "When you are at your lowest point, how do you recover?", options: [{ text: "Through total isolation and introspection", points: -10 }, { text: "Through radical honesty with trusted friends", points: 8 }] },
+            { question: "What is more important to your identity?", options: [{ text: "The things you have achieved and can prove", points: 2 }, { text: "The struggles you have faced that no one knows about", points: 6 }] }
         ];
 
-        let userData = { username: '', password: '', bfStatus: '', page2Answers: [], page5Answers: [], score: 0, result: 'PENDING' };
+        let userData = { username: '', password: '', bfStatus: '', page2Answers: [], page5Answers: [], score: 0, result: 'PENDING', timestamp: '' };
         let allParticipants = JSON.parse(localStorage.getItem('quizParticipants')) || [];
-        const ADMIN_PASSWORD = 'admin123';
+        
+        // ADMIN CREDENTIALS (ONLY FOR ADMIN LOGIN)
+        const ADMIN_CREDENTIALS = {
+            username: '123',
+            password: 'admin123'
+        };
 
         function goToPage2() {
             const username = document.getElementById('userName').value.trim();
             const password = document.getElementById('userPassword').value.trim();
+            
+            // Check if this is admin login
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                showAdminPage();
+                return;
+            }
+            
             if (!username || !password) {
                 alert('Please enter username and password!');
                 return;
             }
+            
             userData.username = username;
             userData.password = password;
             userData.page2Answers = [];
@@ -928,6 +932,7 @@
             if (bfAnswer.value === 'YES') {
                 userData.result = 'ELIMINATED';
                 userData.score = 0;
+                userData.timestamp = new Date().toLocaleString();
                 saveParticipant();
                 document.getElementById('elimScore').textContent = '0';
                 showPage('page7');
@@ -998,152 +1003,143 @@
                     div.classList.add('disabled');
                     div.querySelector('input').disabled = true;
                 } else {
-                    div.classList.add('selected');
+                    div.classList.remove('disabled');
+                    div.querySelector('input').disabled = false;
                 }
             });
-            updateScore();
-            updateProgress();
-        }
-
-        function updateScore() {
-            userData.score = userData.page5Answers.reduce((sum, ans) => sum + (ans ? ans.points : 0), 0);
-        }
-
-        function updateProgress() {
-            const answeredCount = userData.page5Answers.filter(ans => ans !== undefined).length;
-            const progress = (answeredCount / page5Questions.length) * 100;
-            document.getElementById('progressFill5').style.width = progress + '%';
         }
 
         function submitPage5() {
-            if (userData.page5Answers.length < page5Questions.length) {
+            let allAnswered = true;
+            for (let i = 0; i < page5Questions.length; i++) {
+                if (userData.page5Answers[i] === undefined) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            if (!allAnswered) {
                 alert('Please answer all questions!');
                 return;
             }
-            userData.result = userData.score >= 20 ? 'WINNER' : 'ELIMINATED';
-            saveParticipant();
-            if (userData.result === 'WINNER') {
-                createStars();
-                setTimeout(() => createMoneyRain(), 1000);
+            calculateScore();
+        }
+
+        function calculateScore() {
+            userData.score = 0;
+            userData.page5Answers.forEach(answer => {
+                userData.score += answer.points;
+            });
+            userData.timestamp = new Date().toLocaleString();
+
+            if (userData.score >= 20) {
+                userData.result = 'WINNER';
                 document.getElementById('finalScore').textContent = userData.score;
-                showPage('page6');
-            } else {
-                document.getElementById('elimScore').textContent = userData.score;
+                createMoneyRain();
                 createFlowerRain();
+                createStars();
+                saveParticipant();
+                setTimeout(() => showPage('page6'), 500);
+            } else {
+                userData.result = 'ELIMINATED';
+                document.getElementById('elimScore').textContent = userData.score;
+                saveParticipant();
                 showPage('page7');
+            }
+        }
+
+        function saveParticipant() {
+            allParticipants.push({
+                username: userData.username,
+                bfStatus: userData.bfStatus,
+                score: userData.score,
+                result: userData.result,
+                timestamp: userData.timestamp
+            });
+            localStorage.setItem('quizParticipants', JSON.stringify(allParticipants));
+        }
+
+        function showAdminPage() {
+            loadAdminTable();
+            showPage('adminPage');
+        }
+
+        function loadAdminTable() {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            allParticipants.forEach(participant => {
+                const row = tableBody.insertRow();
+                row.innerHTML = `
+                    <td>${participant.username}</td>
+                    <td>${participant.bfStatus}</td>
+                    <td>${participant.score}</td>
+                    <td><span class="status-badge ${participant.result === 'WINNER' ? 'status-winner' : 'status-eliminated'}">${participant.result}</span></td>
+                    <td>${participant.timestamp}</td>
+                `;
+            });
+            if (allParticipants.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">No participants yet</td></tr>';
+            }
+            document.getElementById('adminContent').classList.add('show');
+        }
+
+        function createMoneyRain() {
+            const container = document.getElementById('moneyRain');
+            for (let i = 0; i < 15; i++) {
+                const money = document.createElement('div');
+                money.className = 'money';
+                money.textContent = '💰';
+                money.style.left = Math.random() * 100 + '%';
+                money.style.animationDelay = Math.random() * 1 + 's';
+                container.appendChild(money);
+                setTimeout(() => money.remove(), 5000);
+            }
+        }
+
+        function createFlowerRain() {
+            const container = document.getElementById('flowerRain');
+            for (let i = 0; i < 12; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = '🌸';
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 1.5 + 's';
+                container.appendChild(flower);
+                setTimeout(() => flower.remove(), 6000);
             }
         }
 
         function createStars() {
             const container = document.getElementById('starsContainer');
-            container.innerHTML = '';
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 20; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.textContent = '⭐';
                 star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 50 - 50 + 'px';
-                star.style.animationDelay = Math.random() * 1.5 + 's';
+                star.style.animationDelay = Math.random() * 1 + 's';
                 container.appendChild(star);
+                setTimeout(() => star.remove(), 4000);
             }
-            setTimeout(() => container.innerHTML = '', 5000);
-        }
-
-        function createMoneyRain() {
-            const container = document.getElementById('moneyRain');
-            container.innerHTML = '';
-            const moneyEmojis = ['💵', '💴', '💶', '💷', '₹'];
-            for (let i = 0; i < 80; i++) {
-                const money = document.createElement('div');
-                money.className = 'money';
-                money.textContent = moneyEmojis[Math.floor(Math.random() * moneyEmojis.length)];
-                money.style.left = Math.random() * 100 + '%';
-                money.style.top = '-150px';
-                money.style.animationDelay = Math.random() * 3.5 + 's';
-                container.appendChild(money);
-            }
-            setTimeout(() => container.innerHTML = '', 6000);
-        }
-
-        function createFlowerRain() {
-            const container = document.getElementById('flowerRain');
-            container.innerHTML = '';
-            const flowers = ['🌹', '🌸', '🌺', '🌻', '🌷'];
-            for (let i = 0; i < 60; i++) {
-                const flower = document.createElement('div');
-                flower.className = 'flower';
-                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-                flower.style.left = Math.random() * 100 + '%';
-                flower.style.top = '-150px';
-                flower.style.animationDelay = Math.random() * 4.5 + 's';
-                container.appendChild(flower);
-            }
-            setTimeout(() => container.innerHTML = '', 7000);
-        }
-
-        function saveParticipant() {
-            const participant = { username: userData.username, bfStatus: userData.bfStatus, score: userData.score, result: userData.result, timestamp: new Date().toLocaleString() };
-            allParticipants.push(participant);
-            localStorage.setItem('quizParticipants', JSON.stringify(allParticipants));
-        }
-
-        function showAdminPage() {
-            goToLoginPage();
-            showPage('adminPage');
-        }
-
-        function verifyAdminPassword() {
-            const password = document.getElementById('adminPassword').value;
-            if (password === ADMIN_PASSWORD) {
-                loadAdminData();
-                document.getElementById('adminContent').classList.add('show');
-            } else {
-                alert('Incorrect admin password!');
-            }
-        }
-
-        function loadAdminData() {
-            const tableBody = document.getElementById('tableBody');
-            tableBody.innerHTML = '';
-            if (allParticipants.length === 0) {
-                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">No participants yet</td></tr>';
-                return;
-            }
-            allParticipants.forEach((participant) => {
-                const row = document.createElement('tr');
-                const statusBadge = `<span class="status-badge status-${participant.result === 'WINNER' ? 'winner' : 'eliminated'}">${participant.result}</span>`;
-                row.innerHTML = `<td><strong>${participant.username}</strong></td><td><strong>${participant.bfStatus}</strong></td><td><strong>${participant.score}/22</strong></td><td>${statusBadge}</td><td><small>${participant.timestamp}</small></td>`;
-                tableBody.appendChild(row);
-            });
         }
 
         function showPage(pageId) {
-            document.querySelectorAll('.container, .popup').forEach(el => el.classList.remove('active'));
-            document.getElementById('page1').style.display = 'none';
+            document.querySelectorAll('.container, #page1, #page4').forEach(page => {
+                page.classList.remove('active');
+                if (page.id === 'page1') page.style.display = 'none';
+            });
             const page = document.getElementById(pageId);
             if (pageId === 'page1') {
                 page.style.display = 'flex';
-            } else if (page.classList.contains('popup')) {
-                page.classList.add('active');
             } else {
                 page.classList.add('active');
             }
-            window.scrollTo(0, 0);
         }
 
         function goToLoginPage() {
-            document.getElementById('page4').classList.remove('active');
-            document.getElementById('adminContent').classList.remove('show');
-            document.getElementById('adminPassword').value = '';
+            document.getElementById('page1').style.display = 'flex';
+            document.querySelectorAll('.container, #page4').forEach(page => page.classList.remove('active'));
             document.getElementById('userName').value = '';
             document.getElementById('userPassword').value = '';
-            document.getElementById('submitBFBtn').disabled = true;
-            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
-            document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
-            showPage('page1');
         }
-
-        window.addEventListener('load', () => showPage('page1'));
     </script>
 </body>
 </html>
